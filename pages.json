@@ -1,0 +1,100 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/welcome/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom" // 使用自定义导航栏，系统会关闭默认的原生导航栏
+			}
+		},
+		{
+			"path": "pages/home/index",
+			"style": {
+				"navigationBarTitleText": "青春这本书",
+				"navigationStyle": "custom" // 使用自定义导航栏，系统会关闭默认的原生导航栏
+			}
+		},
+		{
+			"path": "pages/staff/index"
+		},
+		{
+			"path": "pages/chat/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom" // 使用自定义导航栏，系统会关闭默认的原生导航栏
+			}
+		},
+		{
+			"path": "pages/chatMessage/index"
+		},
+		
+		{
+			"path": "pages/video/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom" // 使用自定义导航栏，系统会关闭默认的原生导航栏
+			}
+		},
+		{
+			"path": "pages/questionBoard/index",
+			"style": {
+				"navigationBarTitleText": "访问照片墙需要先鉴权"
+			}
+		},
+		{
+			"path": "pages/photowall/index",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom" // 使用自定义导航栏，系统会关闭默认的原生导航栏
+			}
+		},
+		{
+			"path": "pages/photoDetail/index"
+		},
+		{
+			"path": "pages/qaa/index"
+
+		},
+		
+		{
+			"path": "pages/videoDetail/index",
+			"style":{
+				"navigationStyle": "custom" // 使用自定义导航栏，系统会关闭默认的原生导航栏
+			}
+		},
+		{
+			"path": "pages/case/index",
+			"style":{
+				  // "enablePullDownRefresh": true,
+				"navigationStyle": "custom" // 使用自定义导航栏，系统会关闭默认的原生导航栏
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "青春这本书",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8",
+		"usingComponents": {
+					"van-button": "/wxcomponents/dist/button/index",
+					"van-circle": "/wxcomponents/dist/circle/index",
+					"van-icon": "/wxcomponents/dist/icon/index",
+					"van-row": "/wxcomponents/dist/row/index",
+					"van-col": "/wxcomponents/dist/col/index",
+					"van-notice-bar": "/wxcomponents/dist/notice-bar/index",
+					"van-loading": "/wxcomponents/dist/loading/index",
+					"van-empty": "/wxcomponents/dist/empty/index",
+					"van-image": "/wxcomponents/dist/image/index",
+					"van-divider": "/wxcomponents/dist/divider/index",
+					"van-cell": "/wxcomponents/dist/cell/index",
+					"van-nav-bar": "/wxcomponents/dist/nav-bar/index",
+					"van-overlay": "/wxcomponents/dist/overlay/index",
+					"van-popup": "/wxcomponents/dist/popup/index",
+					"van-tag": "/wxcomponents/dist/tag/index",
+					"van-search": "/wxcomponents/dist/search/index",
+					"van-share-sheet": "/wxcomponents/dist/share-sheet/index",
+					"van-cell-group": "/wxcomponents/dist/cell-group/index"
+				}
+	},
+	"uniIdRouter": {}
+}
