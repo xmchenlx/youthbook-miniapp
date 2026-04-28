@@ -1,0 +1,205 @@
+.logo-box{
+	position: relative;
+	font-family: 'logofont' ;
+	width: 350px;
+	height: 200px;
+	display: block;
+	font-size: 100px;
+	font-style: italic;
+	.pos-abs{
+		position: absolute;
+	}
+	.dou{
+		left: 165px;
+		top: 40px;
+		font-size: 30px;
+		color: blue;
+	}
+	.qing{
+		left: 20px;
+		top: 0;
+		  animation: jellyAnimation 1s cubic-bezier(0.36, 0.45, 0.63, 1.53) 1.15s both;
+
+	}
+	.chun{
+		left: 0;
+		top: 80px;
+		  animation: jellyAnimation 1s cubic-bezier(0.36, 0.45, 0.63, 1.53) 1.1s both;
+
+	}
+	.thisbook{
+    font-size: 96px;
+    bottom: -6px;
+    right: -8px;
+			
+	}
+	.meeting10th{
+		top: 15px;
+		left: 145px;
+		font-size: 24px;
+		padding-bottom: 5px;
+		
+	}
+	.history{
+    top: 43px;
+    font-size: 30px;
+    width: 180px;
+    left: 134px;
+    border-bottom: 0;
+    animation: fadeInScale-36fcc650 1.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+    overflow: hidden;
+
+	  &:after {
+	    content: "";
+	    position: absolute;
+	    bottom: 0;
+	    left: 0;
+	    width: 100%;
+	    height: 100%;
+	    background-color: #ffffff;
+		 transform: translateX(-100%);
+  animation: revealBackground 0.45s cubic-bezier(0.23, 1, 0.32, 1) 1.05s forwards, eraseBackground 0.45s cubic-bezier(0.23, 1, 0.32, 1) 1.5s forwards;
+
+}
+
+	}
+	.ofc3{
+top: 67px;
+    font-size: 30px;
+    left: 126px;
+}
+}
+
+.text-fade-in {
+  font-size: 24px;
+  opacity: 0;
+  white-space: nowrap;
+  &:before {
+  content: attr(data-text);
+  display: inline-block;
+  animation: textFadeIn 1s ease-in-out forwards;
+  animation-delay: calc(0.1s * var(--char-index));
+}
+}
+
+ @keyframes fadeInScale {
+   0% {
+     opacity: 0;
+     transform: scale(3);
+   }
+   70% {
+     opacity: 1;
+     transform: scale(2);
+   }
+   100% {
+     opacity: 1;
+     transform: scale(1);
+   }
+ }
+ 
+@keyframes revealBackground {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes eraseBackground {
+  0% {
+    left: 100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+
+
+@keyframes jellyAnimation {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  30% {
+    transform: translateX(-15%);
+  }
+  50% {
+    transform: translateX(10%);
+  }
+  70% {
+    transform: translateX(-5%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes jellyScaleAnimation {
+  0%, 100% {
+    transform: scale(0);
+  }
+  30% {
+    transform: scale(1.3);
+  }
+  50% {
+    transform: scale(0.85);
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.jelly-text {
+  font-size: 24px;
+  display: inline-block;
+  white-space: nowrap;
+  text{
+	  display: inline-block;
+	  transform-origin: center;
+	  transform: scale(0);
+	  animation: jellyScaleAnimation 1s cubic-bezier(0.36, 0.45, 0.63, 1.53) forwards;
+	  @for $i from 1 through 50 {
+			&:nth-child(#{$i}) {
+			animation-delay: #{0.1s * $i +1};
+			}
+		}
+  }
+}
+
+
+
+
+.halo {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  background-color: #3498db;
+  border-radius: 50%;
+}
+
+.halo::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+  border-radius: 50%;
+}

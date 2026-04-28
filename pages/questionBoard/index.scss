@@ -1,0 +1,146 @@
+$color-first:#7f7fd5;
+$color-second:#86a8e7;
+$color-third:#91eae4;
+$lock-color: #fc5c5c;
+$question-color:#a8c97f;
+$info-color:#cfd3d3;
+.question-board{
+	background-image: linear-gradient(135deg,$color-second,$color-third);
+	width: 100vw;
+	height: 100vh;
+	overflow: auto;
+	display: grid;
+	justify-content: center;
+	align-items: center;
+	.basic-box{
+		transform: scale(0);
+		animation: fade-scale 1s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+		width: 600rpx;
+		min-height: 1000rpx;
+		display: block;
+		border-radius: 10rpx;
+		.header{
+			display: block;
+			height: 80rpx;
+			width: calc(100% - 25rpx);
+			color:#ffffff;
+			font-weight: bold;
+			font-size: 50rpx;
+			padding: 15rpx;
+			position: relative;
+			overflow: hidden;
+			.icon{
+				position: absolute;
+				right: 20rpx;
+				opacity: .4;
+				top: 0;
+			}
+		}
+		.content{
+			padding: 30rpx;
+		.desc{
+			font-weight: 300;
+			text-align: left;
+			text-indent: 2em;
+			padding: 10rpx 0;
+		}
+		.btn-area{
+			display: block;
+			padding: 20rpx 100rpx;
+			text-align: center;
+			 .van-btn{
+				padding: 50rpx 0;
+			}
+		}
+		 
+		}
+		background-color: #ffffff;
+	}
+	
+	
+	.lock-box{
+		border: 15rpx solid $lock-color;
+		.header{
+			background-color: $lock-color;
+		}
+			.invite-btn{
+					text-align: center;
+					color:#eaeaea;
+					font-size: 25rpx;
+					text-decoration:underline;
+					padding: 10rpx 0;
+				}
+	}
+	
+	.question-box{
+		border: 15rpx solid $question-color;
+		.header{
+			background-color: $question-color;
+		}
+	}
+	
+	.info-box{
+		border: 15rpx solid $info-color;
+		.header{
+			background-color: $info-color;
+		}
+	}
+	
+	
+	
+}
+
+._wrapper{
+	height: 600rpx;
+	padding: 100rpx 80rpx;
+	.input{
+		margin: 20rpx 0;
+		padding:0 15rpx;
+		height: 100rpx;
+		background-color: #f1f1f1;
+		border-radius: 10rpx;
+		font-size: 60rpx;
+		font-weight: 100;
+		// letter-spacing: 2em;
+		// word-spacing: 2em;
+	}
+	
+	
+	
+	.result-box{
+		height: calc(580rpx - 44px);
+		display: grid;
+		justify-content: center;
+		align-items: center;
+		text-align: center;
+		padding: 10rpx;
+		.icon{
+			margin: 0 auto;
+			font-size: 150rpx !important;
+		}
+		.success{
+			color:seagreen !important;
+		}
+		.warning{
+			color:#ecd452;
+		}
+	}
+	
+	.btn{
+		display: block;
+		width: 100%;
+	}
+}
+
+
+
+@keyframes fade-scale{
+		0%{
+			opacity: 0;
+			transform: scale(0);
+		}
+		100%{
+			opacity: 1;
+			transform: scale(1);
+		}
+	}

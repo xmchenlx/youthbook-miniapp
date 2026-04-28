@@ -1,0 +1,19 @@
+.loading-box{
+		height: calc(100vh - 350rpx);
+		display: grid;
+		    justify-content: center;
+		    align-items: center;
+	}
+	
+	
+	
+	
+	@keyframes icon-in{
+		0%{
+			opacity: 0;
+		}
+		100%{
+			opacity: 0.5;
+		}
+	}
+	

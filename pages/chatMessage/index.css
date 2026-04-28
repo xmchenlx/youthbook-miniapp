@@ -1,0 +1,145 @@
+.container {
+	width: 100%;
+	max-width: 720px;
+	margin: 0 auto;
+	height: 100vh;
+	border: 1px solid #e1e1e1;
+	box-sizing: border-box;
+	position: relative;
+}
+.lBuubles {
+	max-width: 80%;
+	background-color: rgb(247, 247, 247);
+	box-shadow: 0.5px 0.5px 2px gray;
+	border-radius: 5px;
+	padding: 5px 15px;
+	margin: 0;
+	display: inline-block;
+	font-size: 1.5rem;
+}
+.rBuubles {
+	max-width: 80%;
+	background-color: rgb(125 203 98);
+	box-shadow: 0.5px 0.5px 2px gray;
+	border-radius: 5px;
+	padding: 5px 15px;
+	margin: 0;
+	text-align: left;
+	display: inline-block;
+	font-size: 1.5rem;
+}
+#titleView {
+	background-color: rgb(238, 238, 238);
+	height: 4vh;
+	padding: 4vw;
+	width: 100%;
+	z-index: 999;
+	position: fixed;
+}
+.tipBubbles {
+	font-size: 1rem;
+	background-color: #6464644d;
+	color: #fff;
+	text-shadow: 0.5px 0.5px 1px grey;
+	padding: 1vh 2vw;
+	margin: 1vh auto;
+	border-radius: 6px;
+	display: table;
+}
+#msgView {
+	height: calc(100% - 8vh);
+	overflow-y: auto;
+	padding: 1vh 2vw;
+	background-color: #ededed;
+}
+#talkingView {
+	height: 6vh;
+	font-size: 2rem;
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 1vh 1.5vw;
+	background-color: #e2e2e2;
+	overflow: hidden;
+}
+.redCircle {
+	/* background-color: red; */
+	font-size: 5px;
+	margin-left: -3vw;
+	color: red;
+}
+
+.talkBubbles {
+	width: 35vw;
+	float: left;
+	display: inline-block;
+}
+.tbSpan {
+	float: left;
+	font-size: 5px;
+	margin-left: -25vw;
+	margin-top: 1.5vh;
+}
+.talkname {
+	font-size: 0.9rem;
+	color: gray;
+	padding: 5px 0;
+	margin: 0;
+}
+.usericon {
+	width: 4vmax;
+	padding: 0px;
+	border-radius: 3px;
+	margin-top: 0.7vh;
+}
+
+.biaoqing {
+	max-width: 50%;
+}
+
+tr {
+	margin: 30px 0 !important;
+}
+td {
+	padding: 0 5px;
+	vertical-align: top;
+}
+
+.video-preview-box {
+	position: fixed;
+	width: 100vw;
+	height: 100vh;
+	background-color: #3131318f;
+	z-index: 9999;
+	color: white;
+	display: none;
+}
+.video-preview-box .video {
+	width: 100%;
+	margin: 0 auto;
+}
+.video-preview-box .close-btn {
+	display: inline-block;
+	position: absolute;
+	left: calc(50% - 4rem);
+	bottom: 10vh;
+	font-size: 2rem;
+	margin: 0 auto;
+	padding: 5px 10px;
+	border-radius: 5px;
+	background: rgb(80, 170, 255);
+}
+
+.bubles-box {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: flex-start;
+	align-items: flex-start;
+}
+
+.import-box{
+	background: #d3d3d3;
+}
+
+

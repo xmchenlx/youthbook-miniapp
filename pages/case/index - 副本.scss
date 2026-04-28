@@ -1,0 +1,66 @@
+@use "sass:math";
+	@import url(../mixin.css);
+	
+	.base-box{
+		width: 100%;
+		height: 100%;
+	}
+	$theme-first:#abdcff;
+	$theme-second:#0396ff;
+	.header{
+		width: 100%;
+		// height:350rpx;
+		height: 100vh;
+		background-image:linear-gradient(1deg,$theme-first,$theme-second);
+		animation: page-in 1s forwards ease-out;
+		animation-delay: .5s;
+		animation-iteration-count: 1;
+		.title-text{
+			font-size: 60rpx;
+		    display: grid;
+		    color: white;
+		    height: 100%;
+		    font-weight: bold;
+			opacity: 0;
+		    font-style: italic;
+		    align-content: center;
+		    justify-content: space-around;
+		    align-items: center;
+			animation: fade-move-up 1.5s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+			animation-delay:1s ;
+			animation-iteration-count: 1;
+		}
+	}
+	
+	@keyframes page-in{
+		0%{
+			height: 100vh;
+			background-image:linear-gradient(1deg,$theme-first,$theme-second);
+		}
+		100%{
+			height:350rpx;
+			background-image:linear-gradient(350deg,$theme-first,$theme-second);
+		}
+		@for $i from 1 through 99 {
+		  #{$i}% {
+    $alpha: math.div(100 - $i, 100);  // 0.99 → 0.01
+       background-image: linear-gradient(
+         135deg,
+         rgba($theme-first, $alpha),  // 透明度变化
+         $theme-second
+       );
+		   height: calc((100vh - 350rpx) / 100  * 100 - #{$i});
+		  }
+		}
+	}
+	
+	@keyframes fade-move-up{
+		0%{
+			opacity: 0;
+			transform: translateY(200rpx);
+		}
+		100%{
+			opacity: 1;
+			transform: translateY(0rpx);
+		}
+	}

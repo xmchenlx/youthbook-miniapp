@@ -1,0 +1,196 @@
+@use "sass:math";
+@import url(../mixin.css);
+	$theme-first:#fbb465;
+	// $theme-second:#0396ff;
+	$theme-second:#fff;
+	
+	$themeColor:#eed83b;
+	$secondColor:#fbb465;
+	.base-box{
+		width: 100%;
+		height: 100vh;
+		display: flex;
+		flex-direction: column;
+		background-image: radial-gradient( at 70% 50%, $theme-first,$theme-second);
+	}
+	 
+ 
+	.content-container{
+		overflow: auto;
+		width: calc(100% - 48rpx);
+		margin: 0 24rpx 48rpx 24rpx;
+		background: #fff;
+		border-radius: 16rpx;
+		animation: fade-move-up 1.5s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+		animation-delay: 1s;
+		opacity: 0;
+		
+
+		 .chat-list{
+		 		border-radius: 10rpx;
+		 		
+		 		padding: 20rpx 40rpx;
+		 		.lock{
+		 		filter: grayscale(.8);
+		 		display: grid;
+		 		position: relative;
+		 					&::after{
+		 						content:'敬请期待！';
+		 						transform: rotateZ(-20deg);
+		 						    color: white;
+		 							font-weight: bold;
+		 							border:1rpx dashed white;
+		 						    display: inline-block;
+		 						    justify-content: center;
+		 							position: absolute;
+		 							right: 50rpx;
+		 							bottom: 20rpx;
+		 							font-size: 35rpx;
+		 							
+		 						 
+		 						
+		 						
+		 					}
+		 				}
+		 		.chat-item{
+		 			width: calc(100% - 80rpx);
+		 			min-height: 300rpx;
+		 			padding: 20rpx 40rpx;
+		 			margin: 10rpx 0;
+		 			background-image: linear-gradient(90deg,   $secondColor 60%,transparent  102% );
+		 			border-radius: 10rpx;
+		 			display: inline-block;
+		 			overflow: hidden;
+		 			opacity: 0;
+		 		    animation: fade-move-up-in 1.5s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+		 		    animation-iteration-count: 1;
+		 			position: relative;
+		 			.cover-image{
+		 				position: absolute;
+		 				right: 0;
+		 				top: 0;
+		 				background-image: linear-gradient(90deg,  $secondColor 60%,transparent  102% );
+		 				height: 100%;
+		 				width: 350rpx;
+		 				z-index:-1;
+		 				&::before{
+		 					content: '';
+		 					height: 100%;
+		 					width: 100%;
+		 					position: absolute;
+		 					z-index: 1;
+		 					background-image: linear-gradient(90deg,$secondColor,transparent);
+		 				}
+		 			}
+		 			.number-back{
+		 				position: absolute;
+		 				font-style: italic;
+		 				font-size: 55rpx;
+		 				top: 10rpx;
+		 				color:#ffffff;
+		 				font-weight: bold;
+		 				opacity: .2;
+		 				
+		 			}
+		 			.title{
+		 				display: block;
+		 				color: white;
+		 				font-size: 45rpx;
+		 				text-shadow: 2rpx 2rpx 2rpx $secondColor;
+		 				font-weight: bold;
+		 			}
+		 			.date{
+		 				display: block;
+		 				font-size: 20rpx;
+		 				color:#ffffff;
+		 			}
+		 			.desc{
+		 				display: block;
+		 				width:75%;
+		 				min-height: 100rpx;
+		 				font-size: 25rpx;
+		 				color:#ffffff;
+		 			}
+		 			.info{
+		 				color:#ffffff;
+		 				font-size: 20rpx;
+		 			}
+		 		}
+		 		
+		 	}
+		
+	}
+
+	.header-container{
+		display: flex;
+		align-items: center;
+		width: calc(100% - 0rpx);
+		height: 100rpx;
+		padding: 12vh 60rpx 50rpx 60rpx;
+		position: relative;// background-image:radial-gradient(100rpx at middle right,$theme-first,$theme-second);
+		.header{
+			// height:350rpx;
+			width: 40%;
+			display: flex;
+			flex-direction: column;
+				.title-text{
+					font-family: 'logofont' ;
+					font-size: 70rpx;
+					color: #2b2b2b;
+					transform: translateY(200rpx);
+					opacity: 0;
+					transform-origin: left; 
+					animation: fade-move-left 1.5s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+					animation-delay: .4s;
+					font-style: italic;
+				}
+				.title-sub-text{
+					font-size: 20rpx;
+					margin: 12rpx 0;
+					letter-spacing: 4rpx;
+					animation: fade-move-left 1.5s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
+					animation-delay: .8s;
+					opacity: 0;
+					color:#333;
+				}
+				
+
+				
+		}
+		.header-icon{
+			font-size: 200rpx;
+			color:#ffffff;
+			opacity: 0;
+			position: absolute;
+			right: 180rpx;
+			animation: icon-in .3s forwards linear;
+			animation-delay: .5s;
+		}
+	}
+
+	
+
+
+
+	@keyframes fade-move-up{
+		0%{
+			opacity: 0;
+			transform: translateY(200rpx);
+		}
+		100%{
+			opacity: 1;
+			transform: translateY(0rpx);
+		}
+	}
+	
+
+	@keyframes fade-move-left{
+		0%{
+			opacity: 0;
+			transform: translateX(200rpx);
+		}
+		100%{
+			opacity: 1;
+			transform: translateX(0rpx);
+		}
+	}
