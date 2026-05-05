@@ -119,7 +119,9 @@
 </template>
 
 <script>
-		import {get} from '@/utils/request.js'
+import { get } from '@/utils/request.js'
+            import { getConfig } from '@/utils/dbconfig.js'
+ 
 	export default{
 		data(){
 			return{
@@ -153,8 +155,8 @@ mounted(){
 				  title: '查询入口信息中'
 				});
 				// 获取入口
-				await get('/system/config/configKey/mini-entran-all').then(res=>{
-					this.lockStatus = JSON.parse(res.data.msg)
+				await getConfig('mini-entran-all').then(res=>{
+					this.lockStatus = (res.config_value)
 				})
 				// 获取限时任务开放信息
 				await get('/system/config/configKey/photoMission').then(res=>{
