@@ -43,7 +43,8 @@
 	import Entrance from './Entrance/index.vue'
 	import {
 		get
-	} from '@/utils/request.js'
+} from '@/utils/request.js'
+    import {getConfig} from '@/utils/dbconfig.js'
 	export default {
 		mixins: [mixinBasicPage],
 		data() {
@@ -81,8 +82,8 @@
 			},
 			handleLoadNotice() {
 				this.loading = true
-				get('/system/config/configKey/mini_notice').then(res => {
-					this.noticeMsg = res.data.msg
+				getConfig('mini_notice').then(res => {
+					this.noticeMsg = res.config_value
 				}).catch(e => {
 					uni.showToast({
 						title: e.message,
