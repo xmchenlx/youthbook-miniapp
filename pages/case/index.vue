@@ -62,7 +62,8 @@ import { weekDay } from '@/utils/index.js';
 import weatherData from '@/data/weather.js'
 import mixins from '../mixins.js'
 import { get } from '../../utils/request.js'
-	
+import { getClassEvents } from '@/utils/dbconfig.js'
+
 	export default{
 		mixins:[mixins,mixinBasicPage],
 		components:{TimeLine},
@@ -120,22 +121,23 @@ import { get } from '../../utils/request.js'
 			},
 			handleLoadCases(){
 				this.isLoading=true
-				get('/activity/classevents/list',{pageNum:1,pageSize:1000},{}).then(res=>{
+				getClassEvents(null).then(res=>{
 					this.errorText = ''
-					this.cases= res.data.rows.map(row=>{
-						let wea = null,date = row.eventDate.replace(/-/gi,'')
+        console.log('res',res)
+					this.cases= res.map(row=>{
+						let wea = null,date = row.event_date_formatted.replace(/-/gi,'')
 						if(weatherData[date]){
 							wea = weatherData[date] || null
 						}
 						let data = {
-							text:row.eventName,
-							date:row.eventDate,
-							desc:row.eventRemark,
+							text:row.event_name,
+							date:row.event_date_formatted,
+							desc:row.event_remark,
 							wea
 						}
 						return data
 					}).concat({text:'未来',desc:'当下亦或未来，有梦亦有青春.....'})	
-					if(res.data.rows==0){
+					if(res.length==0){
 						this.errorText = '未查询到数据，下次再来吧！'
 					}
 				}).catch(e=>{
