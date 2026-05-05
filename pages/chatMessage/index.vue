@@ -9,42 +9,42 @@
 				<view class="chat-item" :style="{ animationDelay: item.newPush?'0.5s':`${index / 7 + 0.5}s` }"
 					v-for="(item,index) in chatInfoList" :key="item.id">
 					<!-- 灰色提示框 -->
-					<view v-if="item.messageType == 'tip'" class="tip-box">
-						<view class="tip" v-html='item.messageContent'>
+					<view v-if="item.message_type == 'tip'" class="tip-box">
+						<view class="tip" v-html='item.message_content'>
 						</view>
 					</view>
 					<!-- 左泡泡 -->
-					<view v-else-if="item.messageType == 'text' && item.bubbleAlignment =='0'" class="left-bubble-box">
+					<view v-else-if="item.message_type == 'text' && item.bubble_alignment =='0'" class="left-bubble-box">
 						<view class="user-icon">
-							<UserIcon :name='item.senderName'></UserIcon>
+							<UserIcon :name='item.sender_name'></UserIcon>
 						</view>
 						<view class="content">
-							<text class="name">{{item.senderName}}</text>
-							<view class="bubble" v-html="item.messageContent"></view>
+							<text class="name">{{item.sender_name}}</text>
+							<view class="bubble" v-html="item.message_content"></view>
 						</view>
 					</view>
 					<!-- 右泡泡 -->
-					<view v-else-if="item.messageType == 'text' && item.bubbleAlignment=='1'" class="right-bubble-box">
+					<view v-else-if="item.message_type == 'text' && item.bubble_alignment=='1'" class="right-bubble-box">
 						<view class="user-icon">
-							<UserIcon :name='item.senderName'></UserIcon>
+							<UserIcon :name='item.sender_name'></UserIcon>
 						</view>
 						<view class="content">
-							<!-- <text class="name">{{item.senderName}}</text> -->
-							<view class="bubble" v-html="item.messageContent"></view>
+							<!-- <text class="name">{{item.sender_name}}</text> -->
+							<view class="bubble" v-html="item.message_content"></view>
 						</view>
 
 
 					</view>
 					<!-- 语音 -->
-					<view v-else-if="item.messageType == 'voice'" class="left-bubble-box">
+					<view v-else-if="item.message_type == 'voice'" class="left-bubble-box">
 						<view class="user-icon">
-							<UserIcon :name='item.senderName'></UserIcon>
+							<UserIcon :name='item.sender_name'></UserIcon>
 						</view>
 						<view class="content">
-							<text class="name">{{item.senderName}}</text>
-							<view class="bubble" @click="handlePlayTalk(item.messageContent.split('#')[0],index)">
+							<text class="name">{{item.sender_name}}</text>
+							<view class="bubble" @click="handlePlayTalk(item.message_content.split('#')[0],index)">
 								<view class="voice">
-									<text class="tip">轻触播放 {{item.messageContent.split('#')[1]}}″</text>
+									<text class="tip">轻触播放 {{item.message_content.split('#')[1]}}″</text>
 									<i class="icon iconfont icon-voice1" />
 								</view>
 								<view class="is-read-flag">
@@ -55,25 +55,25 @@
 						</view>
 					</view>
 					<!-- 图片 -->
-					<view v-else-if="item.messageType == 'picture'" class="left-bubble-box">
+					<view v-else-if="item.message_type == 'picture'" class="left-bubble-box">
 						<view class="user-icon">
-							<UserIcon :name='item.senderName'></UserIcon>
+							<UserIcon :name='item.sender_name'></UserIcon>
 						</view>
 						<view class="content">
-							<text class="name">{{item.senderName}}</text>
-							<view class="image" @click="handlePreviewImage(item.messageContent)">
+							<text class="name">{{item.sender_name}}</text>
+							<view class="image" @click="handlePreviewImage(item.message_content)">
 								<van-image lazy-load width="100" height="100" fit='contain'
-									:src='getPicture(item.messageContent)'></van-image>
+									:src='getPicture(item.message_content)'></van-image>
 							</view>
 						</view>
 					</view>
 					<!-- 红包redpack -->
-					<view v-else-if="item.messageType == 'redpack'" class="left-bubble-box">
+					<view v-else-if="item.message_type == 'redpack'" class="left-bubble-box">
 						<view class="user-icon">
-							<UserIcon :name='item.senderName'></UserIcon>
+							<UserIcon :name='item.sender_name'></UserIcon>
 						</view>
 						<view class="content " @click="handleOpenRedPack(item)">
-							<text class="name">{{item.senderName}}</text>
+							<text class="name">{{item.sender_name}}</text>
 							<van-row class="redpack">
 								<van-col :span="20" class="desc">
 									<view class="large">恭喜发财，喜气洋洋</view>
@@ -106,7 +106,7 @@
 			<view class="redpack-view">
 				<view>来晚了，红包已派完</view>
 				<view>￥<text class="money">{{redpackObj.money.toFixed(2)}}</text></view>
-				<view>红包已被{{redpackObj.senderName}}领走咯</view>
+				<view>红包已被{{redpackObj.sender_name}}领走咯</view>
 			</view>
 		</van-popup>
 		<!-- <audio ref="audio" :src="audioUrl"></audio> -->
@@ -124,9 +124,8 @@
 	});
 	import mixinBasicPage from '@/pages/mixins/basicPage'
 	import mixins from '../mixins.js'
-	import {
-		get
-	} from '../../utils/request.js'
+import db from '../../utils/db/index'
+
 	import UserIcon from './UserIcon.vue'
 	export default {
 		mixins: [mixins, mixinBasicPage],
@@ -242,9 +241,9 @@
 				return `https://classzone.forever1303.top/${dict[arr[0]]}/${arr[1]}`
 			},
 			handleOpenRedPack(item) {
-				let obj = item.messageContent.replace(/\<?p\>/gi, '').split('#')
+				let obj = item.message_content.replace(/\<?p\>/gi, '').split('#')
 				this.redpackObj = {
-					senderName: obj[2]||item.senderName,
+					senderName: obj[2]||item.sender_name,
 					money: parseInt(obj[0])
 				}
 				this.redpackshow = true
@@ -264,13 +263,17 @@
 					})
 					return false
 				}
-				get('/activity/chatmessages/list', {
-					pageNum: 1,
-					pageSize: 1000,
-					chatSegmentId: id,
-					sort: 'ASC'
-				}).then(res => {
-					this.chatInfoList = res.data.rows
+				// get('/activity/chatmessages/list', {
+				// 	pageNum: 1,
+				// 	pageSize: 1000,
+				// 	chatSegmentId: id,
+				// 	sort: 'ASC'
+                // })
+            let data = {chat_segment_id: id}
+                db.chat_messages.getChatMessageList(data)
+                    .then(res => {
+            console.log('rrres',res)
+					this.chatInfoList = res
 					this.printMsg()
 				}).catch(e => {
 					this.errorText = e.message
@@ -318,9 +321,9 @@
 				for (var i = 0; i < this.chatInfoList.length; i++) {
 					let msgItem = this.chatInfoList[i]
 
-					if (msgItem.messageType == 'tip') {
+					if (msgItem.message_type == 'tip') {
 						let p = '<tr><td colspan="3">'
-						p += '<p class="tipBubbles">' + msgItem.messageContent + '</p></td></tr>'
+						p += '<p class="tipBubbles">' + msgItem.message_content + '</p></td></tr>'
 						// setTimeout(() => {
 						// this.printDelay(p)
 						finalHtml += p
@@ -336,23 +339,23 @@
 						content = '';
 					let pi = '';
 
-					// userIcon = '<img class="usericon" src="./img/user_icon/' + msgItem.senderName + '.jpg" />'
-					content += '<p class="talkname">' + msgItem.senderName + '</p>'
-					if (msgItem.messageType == 'text') {
-						content += '<p class="lBuubles">' + msgItem.messageContent + '</p>'
+					// userIcon = '<img class="usericon" src="./img/user_icon/' + msgItem.sender_name + '.jpg" />'
+					content += '<p class="talkname">' + msgItem.sender_name + '</p>'
+					if (msgItem.message_type == 'text') {
+						content += '<p class="lBuubles">' + msgItem.message_content + '</p>'
 
-					} else if (msgItem.messageType == 'img') {
-						content += '<img class="biaoqing" src="./img/' + msgItem.messageContent + '" />'
-					} else if (msgItem.messageType == 'video') {
-						content += `<div class="lBuubles" onclick="handleOpenVideo('${msgItem.messageContent}')">
+					} else if (msgItem.message_type == 'img') {
+						content += '<img class="biaoqing" src="./img/' + msgItem.message_content + '" />'
+					} else if (msgItem.message_type == 'video') {
+						content += `<div class="lBuubles" onclick="handleOpenVideo('${msgItem.message_content}')">
 								<h5>轻触图片以查看视频</h5>
-								<img class="pic video" src="${base64ImgObj[msgItem.messageContent]}"></img>
+								<img class="pic video" src="${base64ImgObj[msgItem.message_content]}"></img>
 							</div>`
-					} else if (msgItem.messageType == 'talk') {
+					} else if (msgItem.message_type == 'talk') {
 						// content += '<img class="talkBubbles" onClick="readAudio(' + msgItem.index + ')" src="./img/talkBubbles.jpg"/><span class="tbSpan">3</span>'
 						content += '<span class="redCircle" id="talkRedCircle_' + msgItem.index + '">●</span>'
-					} else if (msgItem.messageType == 'base64img') {
-						content += '<img class="biaoqing" src="' + base64ImgObj[msgItem.messageContent] + '" />'
+					} else if (msgItem.message_type == 'base64img') {
+						content += '<img class="biaoqing" src="' + base64ImgObj[msgItem.message_content] + '" />'
 					}
 
 
