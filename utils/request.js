@@ -132,9 +132,10 @@ const loginGetToken =   () =>{
  * header: 请求头对象（可选）
  */
 export async function  get(url, data=null, header = {}) {
-	console.log('校验-')
-	let valid = await checkTokenValid()
-	console.log('校验结果-',valid)
+    console.log('校验-')
+    return false
+	// let valid = await checkTokenValid()
+	// console.log('校验结果-',valid)
 	if(!valid){
 		await loginGetToken()
 	}
