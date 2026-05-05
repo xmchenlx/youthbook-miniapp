@@ -159,9 +159,9 @@ mounted(){
 					this.lockStatus = (res.config_value)
 				})
 				// 获取限时任务开放信息
-				await get('/system/config/configKey/photoMission').then(res=>{
-					this.photoMission = JSON.parse(res.data.msg)
-				})
+				// await get('/system/config/configKey/photoMission').then(res=>{
+				// 	this.photoMission = JSON.parse(res.data.msg)
+				// })
 				await uni.hideLoading()
 				}catch{
 					uni.showToast({
