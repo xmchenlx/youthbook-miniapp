@@ -16,7 +16,7 @@
 </template>
 
 <script>
-	import {get} from '../../../utils/request.js'
+	import db from '@/utils/db'
 	import countdown from './countdown.vue'
 	// import uniCountdown from '@dcloudio/uni-ui/lib/uni-count-down/uni-count-down';
 	export default {
@@ -32,22 +32,21 @@
 			countdown
 		},
 		methods: {
-			loadRandomDate() {
-				let _this = this
-				let rndNumber = Math.round(Math.random()*100+1);
-				this.isLoading=true
-				get(`/activity/classevents/${rndNumber}`).then(res=>{
-					let { data } = res.data;
-					_this.countdownName = data.eventName;
-					_this.countdownDate = data.eventDate;
-				}).catch(e=>{
-					uni.showToast({
-						title:e.message,
-						icon:'none'
-					})
-				}).finally(()=>{
-					this.isLoading=false
-				})
+			async loadRandomDate() {
+				this.isLoading = true
+				try{
+					const event = await db.class_events.getRandomClassEvent()
+					if(event){
+						this.countdownName = event.eventName || this.countdownName
+						this.countdownDate = event.eventDate || this.countdownDate
+					} else {
+						uni.showToast({ title: '没有找到事件', icon: 'none' })
+					}
+				}catch(e){
+					uni.showToast({ title: e.message || '获取事件失败', icon: 'none' })
+				}finally{
+					this.isLoading = false
+				}
 			},
 		},
 		mounted() {
