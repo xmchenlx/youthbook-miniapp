@@ -33,7 +33,9 @@
 
 <script>
 	import mixinBasicPage from '@/pages/mixins/basicPage'
-	import Logo from '../common/Logo/index.vue'
+import Logo from '../common/Logo/index.vue'
+    import { getConfig } from '@/utils/dbconfig.js'
+
 	import {
 		get
 	} from '../../utils/request.js'
@@ -81,7 +83,7 @@
 			},
 			initPage() {
 				const requestId = ++this.initRequestId
-
+                let isMaintenance = false
 				this.clearInitTimer()
 				this.loading = true
 				this.errorText = ''
@@ -93,18 +95,21 @@
 					}
 
 					this.loading = false
-					this.isMaintenance = true
 					this.errorText = ''
 				}, 10000)
 
-				get('/system/config/configKey/test').then(() => {
+                getConfig('sys.site.open').then((res) => {
 					if (requestId !== this.initRequestId) {
 						return
-					}
+                    }
+
+                    if (res.config_value) {
+                        isMaintenance = res.config_value === false
+                    }
 
 					this.clearInitTimer()
 					this.errorText = ''
-					this.isMaintenance = false
+					this.isMaintenance = isMaintenance
 				}).catch(e => {
 					if (requestId !== this.initRequestId) {
 						return

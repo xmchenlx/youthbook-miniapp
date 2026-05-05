@@ -2,6 +2,17 @@
 	export default {
 		onLaunch: function() {
 			console.log('App Launch')
+			// 注意：这里必须用 wx.cloud 而不是 uni.cloud
+            if (wx.cloud) {
+                wx.cloud.init({
+                    // 你的环境 ID 确认无误
+                    env: 'cloud1-d4gf3sk06dde373e6', 
+                    traceUser: true
+                })
+                console.log('微信云开发初始化成功');
+            } else {
+                console.error('请在微信小程序环境中使用云开发');
+			}
 		},
 		onShow: function() {
 			console.log('App Show')
