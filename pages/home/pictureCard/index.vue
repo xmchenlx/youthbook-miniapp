@@ -2,16 +2,18 @@
 	<view class="picture-card">
 		<swiper class="screen-swiper" :class="dotStyle?'square-dot':'round-dot'" :indicator-dots="true" :circular="true"
 		 :autoplay="true" interval="5000" duration="500">
-			<swiper-item v-for="(item,index) in swiperList" :key="index">
-				<image style="width: 100%;height: 100%;" :src="item.url" mode="aspectFill" v-if="item.type=='image'"></image>
-				<video :src="item.url" autoplay loop muted :show-play-btn="false" :controls="false" objectFit="cover" v-if="item.type=='video'"></video>
-			</swiper-item>
+				<swiper-item v-for="(item,index) in swiperList" :key="index">
+				<image @click="handleItemClick(item)" style="width: 100%;height: 100%;" :src="item.url" mode="aspectFill" v-if="item.type=='image'"></image>
+				<video @click="handleItemClick(item)" :src="item.url" autoplay loop muted :show-play-btn="false" :controls="false" objectFit="cover" v-if="item.type=='video'"></video>
+				</swiper-item>
 		</swiper>
 	</view>
 </template>
 
 <script>
-	import { get } from '../../../utils/request.js'
+import { get } from '../../../utils/request.js'
+	import {getConfig} from '@/utils/dbconfig'
+import pagesConfig from '@/pages.json'
 	export default {
 		data() {
 			return {
@@ -37,12 +39,12 @@
 		},
 		methods: {
 			async init(){
-				await this.getBannerTag();
+				// await this.getBannerTag();
 				await this.loadBannerInfo();
 			},
 			getBannerTag(){
 				return new Promise((resolve)=>{
-					get('/system/config/configKey/banner_tag').then(res=>{
+					getConfig('banner_tag').then(res=>{
 						this.searchTag = res.data.msg
 						resolve()
 					})
@@ -50,12 +52,13 @@
 				
 			},
 			loadBannerInfo(){
-				get('/activity/photoWall/list',{environmentTag:this.searchTag}).then(res=>{
-					this.swiperList = res.data.rows.map(row=>{
+				getConfig('banner_tag').then(res=>{
+					this.swiperList = res.config_value.map(row=>{
 						return {
-							id:row.photoId,
+							id:row.id,
 							type:'image',
-							url:row.fileUrl
+                            url: row.url,
+                            href:row.href
 						}
 					})
 				}).catch(e=>{
@@ -119,12 +122,47 @@
 				this.direction = ""
 				this.swiperList = this.swiperList
 			},
+				// 点击图片或视频时处理跳转
+				handleItemClick(item) {
+					if (!item || !item.href) return
+					try {
+						// href 可能包含 query，例如 pages/videoDetail/index?id=123
+						const href = item.href
+						// 规范化路径：去掉前导斜杠并解码，pages.json 使用无前导斜杠的路径
+						let path = href.split('?')[0]
+						try { path = decodeURIComponent(path) } catch (e) {}
+						path = path.replace(/^\/+/, '')
+						// 使用项目的 pages.json（静态导入）进行校验
+						const pages = (pagesConfig && pagesConfig.pages) || []
+						// 尝试在 href 中找到与 pages.json 中某条 path 对应的标准路径
+						const match = pages.find(p => {
+							// exact match
+							if (p.path === path) return true
+							// candidate contains the page path (handles duplicated prefixes)
+							if (path.indexOf(p.path) !== -1) return true
+							// endsWith (safer)
+							if (path.endsWith('/' + p.path) || path.endsWith(p.path)) return true
+							return false
+						})
+						if (match) {
+							// 重建标准跳转路径，保留 query
+							const query = href.includes('?') ? href.split('?')[1] : ''
+							const navUrl = query ? `/${match.path}?${query}` : `/${match.path}`
+							uni.navigateTo({ url: navUrl })
+						}
+					} catch (e) {
+                        // 静默失败
+                        console.log(e)
+					}
+				},
 		}
 	}
 </script>
 
 <style lang='scss' scoped>
+	/* picture-card container styles (kept intentionally minimal) */
 	.picture-card{
+		display:block;
 	}
 	.tower-swiper .tower-item {
 		transform: scale(calc(0.5 + var(--index) / 10));
