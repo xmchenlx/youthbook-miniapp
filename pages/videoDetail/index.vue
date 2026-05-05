@@ -48,9 +48,7 @@
 <script>
 		import mixinBasicPage from '@/pages/mixins/basicPage'
 	import mixins from '../mixins.js'
-	import {
-		get
-	} from '../../utils/request.js'
+	import db from '@/utils/db'
 	export default {
 		mixins: [mixins,mixinBasicPage],
 		data() {
@@ -65,10 +63,12 @@
 			}
 		},
 		mounted() {
-			this.getData()
+			// 不在 mounted 直接请求，因为 onLoad 里会设置 id
 		},
 		onLoad: function(options) {
 			this.parentObj.id = options.id
+			// 在 onLoad 里触发数据拉取，确保 id 可用
+			this.getData()
 		},
 		methods: {
 			handlePlayVideo() {
@@ -97,10 +97,8 @@
 					uni.navigateTo({url:'/home'})
 				}
 			},
-			getData() {
-				let {
-					id
-				} = this.parentObj
+			async getData() {
+				const { id } = this.parentObj
 				if (!id) {
 					uni.showToast({
 						title: '获取ID失败',
@@ -110,15 +108,34 @@
 						url: '/pages/video/index',
 					})
 					return false
-
 				}
-				get(`/activity/articles/${id}`).then(res => {
-					this.articleObj = res.data.data
-				}).catch(e => {
-					this.errorText = e.message
-				}).finally(() => {
+				try{
+					const res = await db.articles.getArticleDetail(id)
+					this.articleObj = (res && res.data && res.data.data) ? res.data.data : {}
+					// 增加阅读量（节流：1 小时内不重复 +1）
+					try{
+						const storageKey = 'articleClickTimestamps'
+						const tsMap = uni.getStorageSync(storageKey) || {}
+						const last = tsMap[id]
+						const now = Date.now()
+						const THROTTLE = 1000 * 60 * 60 // 1 hour
+						if (!last || (now - last) > THROTTLE) {
+							const ok = await db.articles.incrementArticleClick(id)
+							if (ok) {
+								// 本地更新展示的 clickCount
+								this.articleObj.clickCount = (this.articleObj.clickCount || 0) + 1
+								tsMap[id] = now
+								try{ uni.setStorageSync(storageKey, tsMap) }catch(e){}
+							}
+						}
+					}catch(e){
+						console.warn('更新阅读量失败', e)
+					}
+				}catch(e){
+					this.errorText = e.message || '获取文章详情失败'
+				}finally{
 					this.isLoading = false
-				})
+				}
 			}
 		}
 	}

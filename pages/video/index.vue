@@ -38,7 +38,7 @@
 <script>
 		import mixinBasicPage from '@/pages/mixins/basicPage'
 	import mixins from '../mixins.js'
-	import { get } from '../../utils/request.js'
+	import db from '@/utils/db'
 	export default{
 		mixins:[mixins,mixinBasicPage],
 		data(){
@@ -50,18 +50,18 @@
 			this.loadChatListData()
 		},
 		methods:{
-			loadChatListData(){
-				get('/activity/articles/list',{pageNum:1,pageSize:1000}).then(res=>{
-					this.dataList = res.data.rows
-					if(res.data.rows.length==0){
-						this.errorText = '暂时没有可阅览的群聊信息，下次再来吧！'
+			async loadChatListData(){
+				try{
+					const res = await db.articles.getArticleList({})
+					this.dataList = (res && res.data && res.data.rows) ? res.data.rows : []
+					if(this.dataList.length==0){
+						this.errorText = '暂时没有可阅览的文章，下次再来吧！'
 					}
-					
-				}).catch(e=>{
-					this.errorText = e.message
-				}).finally(()=>{
+				}catch(e){
+					this.errorText = e.message || '获取文章失败'
+				}finally{
 					this.isLoading=false
-				})
+				}
 			},
 			onClickLeft() {
 				// uni.navigateTo({
@@ -80,6 +80,7 @@
 						duration:4000
 					})
 				}else{
+					// use absolute path with leading slash
 					uni.navigateTo({
 						url:'/pages/videoDetail/index?id='+item.id,
 					})
