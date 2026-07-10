@@ -9,19 +9,35 @@
 				<i class="iconfont icon-jiangbei- btn-icon header-icon" ></i>
 			</view>
 		</view>
+		<view v-if="!isLoading && !errorText.length" class="case-search-container">
+			<view class="case-search-bar">
+				<input
+					v-model.trim="searchKeyword"
+					class="case-search-input"
+					placeholder="请输入标题、内容或时间关键字搜索"
+					placeholder-class="case-search-placeholder"
+					confirm-type="search"
+				/>
+				<text v-if="searchKeyword" class="case-search-clear" @click="searchKeyword = ''">×</text>
+			</view>
+		</view>
 		<view class="content-container">
 			<view v-if="isLoading||errorText.length" class="loading-box">
 						<van-loading v-if="isLoading" vertical>正在拉取事件数据</van-loading>
 						<van-empty v-if="errorText.length" :description="errorText"></van-empty>
 						<button v-if="errorText.length" @click="handleLoadCases()">重试</button>
 			</view>
-			<time-line
-			  v-else
-			  :steps="cases"
-			  :active="cases.length-1"
-			  direction="vertical"
-			  @click-step="handleStepClick"
-			/>
+			<template v-else>
+				<time-line
+				  v-if="filteredCases.length"
+				  :steps="filteredCases"
+				  :active="filteredCases.length-1"
+				  :keyword="searchKeyword"
+				  direction="vertical"
+				  @click-step="handleStepClick"
+				/>
+				<van-empty v-else description="没有匹配的大事记"></van-empty>
+			</template>
 		</view>
 		<!-- 消息提示 -->
 			<van-overlay :show="isOverlayShow" @click="onClickHide" :lock-scroll='false' >
@@ -77,6 +93,20 @@ import { getClassEvents } from '@/utils/dbconfig.js'
 				isStoryLoading:false,
 				currentCase:{text:'',date:'',desc:''},
 				cases:[],
+				searchKeyword:'',
+			}
+		},
+		computed:{
+			filteredCases(){
+				const keyword = this.searchKeyword.trim().toLowerCase()
+				if(!keyword){
+					return this.cases
+				}
+				return this.cases.filter(item=>{
+					return [item.text,item.desc,item.date].some(value=>{
+						return this.stripHtml(value || '').toLowerCase().includes(keyword)
+					})
+				})
 			}
 		},
 		mounted(){
@@ -104,6 +134,9 @@ import { getClassEvents } from '@/utils/dbconfig.js'
 				this.onReloadOverlay()
 				this.isOverlayShow = true
 
+			},
+			stripHtml(value){
+				return String(value || '').replace(/<[^>]+>/g,'')
 			},
 
 			handleStepClick(item,index){

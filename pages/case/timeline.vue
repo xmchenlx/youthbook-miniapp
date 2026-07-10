@@ -10,31 +10,31 @@
       >
         <view class="van-step__title" :style="index === active ? 'color: ' + activeColor : ''">
           <view>
-            <view style="font-weight:bold;color:#0f0f0f">
-			  {{ item.text }}
-              <view v-if="item.desc && item.desc.length" class="story-icon">
-                👂细说
-              </view>
+            <view class="case-title-text">
+              <rich-text :nodes="titleNodes(item)"></rich-text>
             </view>
 			<view class="index-tag">{{index}}</view>
           </view>
-          <view style="color:#b0b0b0;font-size:0.8rem" class="date-class">
-            {{ item.date }}
+          <view class="date-class">
+            <rich-text class="date-rich-text" :nodes="highlightText(item.date)"></rich-text>
             <text style="padding-left:4px">{{ weekDay(item.date) }}</text>
 			<text v-if="item?.wea">, 
             <text style="padding-left:4px">{{ item.wea?.wea }}, </text>
             <text style="padding-left:4px">{{ item?.wea.min}}~{{item?.wea.max }} °</text>
 			</text>
           </view>
+          <view v-if="searchSnippet(item)" class="case-search-snippet">
+            <rich-text :nodes="highlightText(searchSnippet(item))"></rich-text>
+          </view>
         </view>
         
 		<view class="van-step__circle-container">
 		<!-- 激活状态显示笑脸emoji -->
-		<view v-if="index === active" class="van-step__emoji">
+		<view v-if="index === active && !normalizedKeyword()" class="van-step__emoji">
 		😊
 		</view>
 		<!-- 已完成状态显示蓝色圆点 -->
-		<view v-else-if="index < active" class="van-step__circle active-circle">
+		<view v-else-if="index <= active" class="van-step__circle active-circle">
 		</view>
 		<!-- 未完成状态显示灰色圆点 -->
 		<view v-else class="van-step__circle inactive-circle">
@@ -82,9 +82,72 @@ export default {
     inactiveIcon: {
       type: String,
       default: ''
+    },
+    keyword: {
+      type: String,
+      default: ''
     }
   },
   methods: {
+    normalizedKeyword() {
+      return String(this.keyword || '').trim()
+    },
+    plainText(value) {
+      return String(value || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ')
+    },
+    highlightText(value) {
+      const text = String(value || '')
+      const keyword = this.normalizedKeyword()
+      if (!keyword) {
+        return [{ type: 'text', text }]
+      }
+      const lowerText = text.toLowerCase()
+      const lowerKeyword = keyword.toLowerCase()
+      const nodes = []
+      let cursor = 0
+      let index = lowerText.indexOf(lowerKeyword)
+      while (index !== -1) {
+        if (index > cursor) {
+          nodes.push({ type: 'text', text: text.slice(cursor, index) })
+        }
+        nodes.push({
+          name: 'span',
+          attrs: { style: 'background-color:#abdcff;color:#0f0f0f;font-weight:700;' },
+          children: [{ type: 'text', text: text.slice(index, index + keyword.length) }]
+        })
+        cursor = index + keyword.length
+        index = lowerText.indexOf(lowerKeyword, cursor)
+      }
+      if (cursor < text.length) {
+        nodes.push({ type: 'text', text: text.slice(cursor) })
+      }
+      return nodes
+    },
+    titleNodes(item) {
+      const nodes = this.highlightText(item.text)
+      if (item.desc && item.desc.length) {
+        nodes.push({
+          name: 'span',
+          attrs: { style: 'display:inline-block;margin-left:6rpx;background-color:antiquewhite;border-radius:12rpx;padding:3rpx 12rpx;font-weight:normal;' },
+          children: [{ type: 'text', text: '👂细说' }]
+        })
+      }
+      return nodes
+    },
+    searchSnippet(item) {
+      const keyword = this.normalizedKeyword()
+      if (!keyword || !item || !item.desc) {
+        return ''
+      }
+      const text = this.plainText(item.desc)
+      const index = text.toLowerCase().indexOf(keyword.toLowerCase())
+      if (index === -1) {
+        return ''
+      }
+      const start = Math.max(0, index - 16)
+      const end = Math.min(text.length, index + keyword.length + 24)
+      return `${start > 0 ? '...' : ''}${text.slice(start, end)}${end < text.length ? '...' : ''}`
+    },
     onClick(item,index) {
 		if(this.steps[index].desc && this.steps[index].desc.length){
 			this.$emit('click-step', item,index);
@@ -269,6 +332,28 @@ export default {
   /* z-index: 1; */
 }
 
+
+.case-title-text {
+  color: #0f0f0f;
+  font-weight: bold;
+}
+
+.date-class {
+  color: #b0b0b0;
+  font-size: 0.8rem;
+}
+
+.date-rich-text {
+  display: inline-block;
+}
+
+.case-search-snippet {
+  color: #6f8797;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  margin-top: 8rpx;
+  padding-right: 48rpx;
+}
 .story-icon {
   display: inline-block;
   background-color: antiquewhite;

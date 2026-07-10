@@ -24,6 +24,40 @@
 		opacity: 0;
 	}
 
+	.case-search-bar{
+		width: calc(100% - 48rpx);
+		margin: 0 24rpx 16rpx 24rpx;
+		padding: 0 20rpx;
+		height: 72rpx;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		background: #fff;
+		border: 1px solid rgba(30, 161, 255, .2);
+		border-radius: 12rpx;
+	}
+
+	.case-search-input{
+		flex: 1;
+		height: 100%;
+		font-size: 26rpx;
+		color: #2b2b2b;
+	}
+
+	.case-search-placeholder{
+		color: #8d9aa3;
+		font-size: 24rpx;
+	}
+
+	.case-search-clear{
+		width: 44rpx;
+		height: 44rpx;
+		line-height: 40rpx;
+		text-align: center;
+		font-size: 38rpx;
+		color: #6f8797;
+		flex-shrink: 0;
+	}
 	.header-container{
 		display: flex;
 		align-items: center;
