@@ -63,6 +63,18 @@
 			}
 		},
 		{
+			"path": "pages/misc/privacy/index",
+			"style":{
+				"navigationBarTitleText":"隐私政策"
+			}
+		},
+		{
+			"path": "pages/misc/agreement/index",
+			"style":{
+				"navigationBarTitleText":"用户使用协议"
+			}
+		},
+		{
 			"path": "pages/case/index",
 			"style":{
 				  // "enablePullDownRefresh": true,

@@ -1,5 +1,6 @@
 .base-box{
 		width: 100%;
+		overflow-x: hidden;
 		height: 100vh;
 		display: flex;
 		flex-direction: column;
@@ -116,7 +117,7 @@
 	.header-container{
 		display: flex;
 		align-items: center;
-		width: calc(100% - 0rpx);
+		width: calc(100% - 120rpx);
 		height: 280rpx;
 		padding: 200rpx 60rpx 50rpx 60rpx;
 		position: relative;// background-image:radial-gradient(100rpx at middle right,$theme-first,$theme-second);

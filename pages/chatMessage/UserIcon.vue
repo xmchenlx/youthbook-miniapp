@@ -1,16 +1,39 @@
 <template >
-	<van-image lazy-load v-if="name.length" @click="handleClick" radius='6' fit='cover' width="30" height="30" :src='getUserIcon(name)'></van-image>
+	<van-image
+	  v-if="name.length && imgSrc"
+	  lazy-load
+	  @click="handleClick"
+	  radius='6'
+	  fit='cover'
+	  width="30"
+	  height="30"
+	  :src="imgSrc"
+	></van-image>
 </template>
 
 <script>
+import { getSmmsUrlSync, getSmmsUrl } from '@/utils/smms.js'
 	export default{
 		props:{
 			name:{type:String,default:()=>''}
 		},
+		data(){
+			return { imgSrc: '' }
+		},
+		created(){
+			this.initIcon()
+		},
 		methods:{
-			getUserIcon(name){
-				let url = `https://classzone.forever1303.top/chaticon/${encodeURI(name)}.jpg`
-				return url
+			initIcon(){
+				const n = this.name
+				if(!n){ this.imgSrc = ''; return }
+				// 优先同步取（如果已预加载）
+				// try{
+				// 	getSmmsUrlSync(n).then(url=>{
+				// 		if(url){ this.imgSrc = url }
+				// 	}).catch(()=>{})
+                // } catch (e) { }
+                this.imgSrc = getSmmsUrlSync(`${n}.jpg`)
 			},
 			handleClick(){
 				uni.vibrateLong()
@@ -21,7 +44,11 @@
 				})
 			}
 		},
-		
+		watch:{
+			name(){
+				this.initIcon()
+			}
+		}
 	}
 </script>
 

@@ -4,7 +4,7 @@ const shareObj= {title: '三班青春这本书',
 	          // },
 			  path:'/pages/welcome/index',
 			  desc:'这里是江四高辅三班相遇十周年纪念站',
-	          imageUrl: 'https://classzone.forever1303.top/image/shareimg.png'
+	        //   imageUrl: 'https://classzone.forever1303.top/image/shareimg.png'
 	        }
 let mixins={
 	 //自定义函数

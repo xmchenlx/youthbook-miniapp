@@ -80,21 +80,21 @@
 		</van-row>
 		<van-row gutter="12" >
 			<van-col :span='12'>
-				<view @click="gotoPage('qaa')" class="d-6 menu-button size-small back-gin" :class="{'lock':lockStatus.qaa}">
+				<view @click="gotoPage('qaa')" class="d-7 menu-button size-small back-gin" :class="{'lock':lockStatus.qaa}">
 					<!-- <image class="position-img" src="../../../static/tabbar/about_cur.png"></image> -->
 						<p class="title">专题Q&A</p>
 						<van-row >
-						<van-col span='14'>
-							<p class="desc-text"></p>
+						<van-col span='16'>
+							<p class="desc-text">疑问反馈都点我！</p>
 						</van-col>
-						<van-col span='10'>
+						<van-col span='8'>
 							<i class="iconfont icon-24gf-photoAlbum btn-icon "  style="font-size: 150rpx;margin:0 0 0 0"></i>
 						</van-col>
 					</van-row>
 				</view>
 			</van-col>
 			<van-col :span='12'>
-				<view @click="gotoPage('staff')" class="d-4 menu-button size-small back-violet-full" :class="{'lock':lockStatus.staff}">
+				<view @click="gotoPage('staff')" class="d-3 menu-button size-small back-violet-full" :class="{'lock':lockStatus.staff}">
 					<!-- <image class="position-img" src="../../../static/tabbar/about_cur.png"></image> -->
 						<p class="title">STAFF</p>
 						<van-row>
@@ -115,6 +115,13 @@
 				</view>
 			</van-col>
 		</van-row> -->
+
+		<!-- 底部法律/协议入口 -->
+		<view class="legal-links">
+			<view class="legal-link" @click="gotoLegal('privacy')">隐私政策</view>
+			<view class="legal-link" @click="gotoLegal('agreement')">用户使用协议</view>
+		</view>
+
 	</view>
 </template>
 
@@ -214,6 +221,13 @@ mounted(){
 					url:dict[plateName]
 				})
 			},
+			gotoLegal(type){
+				const dict = {
+					privacy: '/pages/misc/privacy/index',
+					agreement: '/pages/misc/agreement/index'
+				}
+				uni.navigateTo({ url: dict[type] })
+			},
 			// gotoStaff(){
 			// 	if(this.lockStatus.staff){
 			// 			uni.showToast({
@@ -230,6 +244,7 @@ mounted(){
 		}
 	}
 </script>
+
 
 <style scoped lang="scss">
 
@@ -374,5 +389,17 @@ mounted(){
   .d-#{$i} {
     animation-delay: 0.1s * $i !important;
   }
+}
+
+.legal-links{
+	margin-top: 30rpx;
+	display:flex;
+	justify-content:center;
+	gap: 30rpx;
+}
+.legal-link{
+	color:#9b9b9b;
+	font-size:24rpx;
+	text-align:center;
 }
 </style>

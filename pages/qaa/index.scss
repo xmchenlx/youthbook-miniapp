@@ -1,6 +1,7 @@
 $theme-color:#4979f6;
 .qaa-container{
-	width: 100vw;
+	width: 100%;
+	overflow-x: hidden;
 	background-color: $theme-color;
 	padding: 10rpx 30rpx;
 	display: grid;

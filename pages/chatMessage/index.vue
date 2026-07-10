@@ -114,6 +114,7 @@
 </template>
 
 <script>
+
 	const innerAudio = uni.createInnerAudioContext();
 	innerAudio.onPlay(() => {
 		console.log('start play')
@@ -125,6 +126,7 @@
 	import mixinBasicPage from '@/pages/mixins/basicPage'
 	import mixins from '../mixins.js'
 import db from '../../utils/db/index'
+import { getSmmsUrlSync, getSmmsUrl } from '@/utils/smms.js'
 
 	import UserIcon from './UserIcon.vue'
 	export default {
@@ -142,7 +144,7 @@ import db from '../../utils/db/index'
 				res: null,
 				errorText: '',
 				redpackObj: {
-					senderName: '',
+					sender_name: '',
 					money: 50,
 				},
 				redpackshow: false,
@@ -151,13 +153,13 @@ import db from '../../utils/db/index'
 			}
 		},
 		onLoad: function(options) {
-			console.log(options)
+			console.log('222',JSON.parse(options.data))
 			this.parentObj = JSON.parse(options.data)
 		},
 		mounted() {
-			this.loadData()
+            this.loadData()
 			uni.setNavigationBarTitle({
-				title: this.parentObj.chatRoomName
+				title: this.parentObj.chat_room_name
 			})
 			innerAudio.autoplay = true
 			innerAudio.src = ''
@@ -169,16 +171,16 @@ import db from '../../utils/db/index'
 					return false
 				}
 				let tipData = {
-					messageType: 'tip',
+					message_type: 'tip',
 					newPush: true,
-					messageContent: '就知道你忍不住发言，但你的这条消息不会传达到过去'
+					message_content: '就知道你忍不住发言，但你的这条消息不会传达到过去'
 				}
 				let textData = {
-					messageType: 'text',
-					senderName: 'default',
-					messageContent: this.inputText,
+					message_type: 'text',
+					sender_name: 'defaultChatIcon',
+					message_content: this.inputText,
 					newPush: true,
-					bubbleAlignment: '1',
+					bubble_alignment: '1',
 
 				}
 				this.chatInfoList.push(textData)
@@ -237,13 +239,15 @@ import db from '../../utils/db/index'
 				let dict = {
 					'bq': 'emoticon',
 					'pic': 'chatpicture'
-				}
-				return `https://classzone.forever1303.top/${dict[arr[0]]}/${arr[1]}`
+                }
+                console.log('arr[1]',arr[1], getSmmsUrlSync(arr[1]))
+                return getSmmsUrlSync(arr[1])
+				//return `https://classzone.forever1303.top/${dict[arr[0]]}/${arr[1]}`
 			},
 			handleOpenRedPack(item) {
 				let obj = item.message_content.replace(/\<?p\>/gi, '').split('#')
 				this.redpackObj = {
-					senderName: obj[2]||item.sender_name,
+					sender_name: obj[2]||item.sender_name,
 					money: parseInt(obj[0])
 				}
 				this.redpackshow = true
@@ -252,7 +256,8 @@ import db from '../../utils/db/index'
 				this.redpackshow = false
 			},
 
-			loadData() {
+            loadData() {
+                console.log('loadData',this.parentObj)
 				let {
 					id
 				} = this.parentObj
@@ -272,7 +277,6 @@ import db from '../../utils/db/index'
             let data = {chat_segment_id: id}
                 db.chat_messages.getChatMessageList(data)
                     .then(res => {
-            console.log('rrres',res)
 					this.chatInfoList = res
 					this.printMsg()
 				}).catch(e => {
@@ -285,7 +289,10 @@ import db from '../../utils/db/index'
 			 * 播放语音
 			 * @param {Object} fileName
 			 */
-			handlePlayTalk(fileName, index) {
+            handlePlayTalk(fileName, index) {
+                uni.showToast({ title: '功能暂未开放',icon: 'none', duration: 1000 })
+                return false
+
 				// this.chatInfoList[index]['isVoiceRead']=true
 				this.$set(this.chatInfoList[index], 'isVoiceRead', true)
 				uni.vibrateShort()
@@ -468,6 +475,7 @@ import db from '../../utils/db/index'
 			overflow: auto;
 			.chat-item {
 				padding-right: 40rpx;
+                margin-top: 12rpx;
 				opacity: 0;
 				animation: fade-move-up-in 1.5s forwards cubic-bezier(0.075, 0.82, 0.165, 1);
 				animation-iteration-count: 1;

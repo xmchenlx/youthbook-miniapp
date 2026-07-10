@@ -31,27 +31,51 @@ function mapArticleFields(row) {
  * @param {Object} options 可选：{ orderBy: { field: 'created_at', dir: 'asc' }, page, pageSize }
  */
 async function getArticleList(filter = {}, options = {}) {
-    try {
-        let query = db.collection(collection)
-        if (filter && Object.keys(filter).length) {
-            query = query.where(filter)
-        }
+	try {
+		const _ = db.command
 
-        // apply ordering: default created_at asc
-        const orderField = (options.orderBy && options.orderBy.field) || 'created_at'
-        const orderDir = (options.orderBy && options.orderBy.dir) || 'asc'
-        query = query.orderBy(orderField, orderDir)
+		let query = db.collection(collection)
 
-        // pagination not implemented (gets up to default limit), for now call get()
-        const res = await query.get()
-        const rows = Array.isArray(res.data) ? res.data.map(mapArticleFields) : []
-        return { data: { rows } }
-    } catch (e) {
-        console.error('读取文章列表失败:', filter, e)
-        throw e
-    }
+		// 默认过滤 status != -1
+		const finalFilter = {
+			status: _.neq('-1'),
+			...filter,
+		}
+
+		query = query.where(finalFilter)
+
+		// 一级排序字段
+		const orderField =
+			(options.orderBy && options.orderBy.field) || 'priority'
+
+		// 一级排序方向
+		const orderDir = (options.orderBy && options.orderBy.dir) || 'desc'
+
+		// 一级排序：priority desc
+		query = query.orderBy(orderField, orderDir)
+
+		// 二级排序：created_at asc
+		if (orderField !== 'created_at') {
+			query = query.orderBy('created_at', 'asc')
+		}
+
+		// 查询
+		const res = await query.get()
+
+		const rows = Array.isArray(res.data)
+			? res.data.map(mapArticleFields)
+			: []
+
+		return {
+			data: {
+				rows,
+			},
+		}
+	} catch (e) {
+		console.error('读取文章列表失败:', filter, e)
+		throw e
+	}
 }
-
 /**
  * 通过 id 获取文章详情。支持传入文档 _id 或自定义字段 id。
  * 返回结构兼容页面：{ data: { data: articleObj } }

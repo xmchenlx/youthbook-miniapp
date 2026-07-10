@@ -171,7 +171,7 @@ import pagesConfig from '@/pages.json'
 	
 	.screen-swiper{
 		width: 100%;
-		min-height: 250rpx;
+		min-height: 350rpx;
 	}
 	
 </style>

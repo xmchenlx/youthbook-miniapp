@@ -20,7 +20,7 @@
       <button class="btn"
               @click="isShowUserKnow=!isShowUserKnow">×</button>
       <text>
-        🔔🔔这里是收集了以往「群聊瞬间」的版块，内容基于真实记录有所改动！在浏览之前，请您悉知：板块中可能藏着各种小彩蛋，你可以尽情的去尝试触发它，除了让你想起曾经的瞬间，他不会对你现有的任何东西产生影响，请放心阅读🥰
+        🔔🔔这里是定格了以往「群聊瞬间」的版块，内容基于真实记录有所改动！瞬间中可能藏着各种小彩蛋，你可以尽情的去尝试触发它🥰
       </text>
     </view>
     <view class="content-container">
@@ -43,16 +43,16 @@
                 @click="handleGoDetailPage(item)"
                 :class="{lock:item.status!=1}"
                 :style="{ animationDelay: `${index / 10 + 1}s` }">
-            <view style="padding: 10rpx;">
+            <view style="padding: 15rpx;">
               <image fit="cover"
-                     style="border-radius: 12rpx;width: 200rpx;height: 100%"
-                     :src="getImageUrl(item.chatHeadImagePath)"
+                     style="border-radius: 12rpx;width: 180rpx;height: 100%"
+                     :src="getImageUrl(item.chat_head_image_path)"
                      mode="aspectFill"></image>
             </view>
             <view class="text-box">
               <text class="number-back">CHAT MEMORIES</text>
               <text class="title">{{item.chat_title}}</text>
-              <text class="date">{{item.chat_time}}</text>
+              <text class="date">⏰{{item.chat_time.slice(0,10)}}</text>
               <text class="desc"></text>
             </view>
           </view>
@@ -84,7 +84,10 @@ export default {
     this.loadChatListData()
   },
   methods: {
-    getImageUrl(filename) {
+      getImageUrl(filename = null) {
+          if (!filename) {
+            return 'https://files.seeusercontent.com/2026/05/05/Spl5/ChatGPT_Image_202655_16_20_21-re.png'
+        }
       return `http://classzone.forever1303.top/chathead/${filename}`
     },
     loadChatListData() {
@@ -115,8 +118,9 @@ export default {
       // })
       uni.navigateBack()
     },
-    handleGoDetailPage(item) {
-      if (item.status != 1) {
+      handleGoDetailPage(item) {
+        console.log('go',item)
+      if (item.status !== '1') {
         uni.vibrateLong({})
         uni.showToast({
           icon: 'none',
@@ -125,8 +129,9 @@ export default {
         })
       } else {
         uni.vibrateShort({})
+        let data = {id:item.id,chat_room_name:item.chat_room_name}
         uni.navigateTo({
-          url: '/pages/chatMessage/index?data=' + JSON.stringify(item),
+          url: '/pages/chatMessage/index?data=' + JSON.stringify(data),
         })
       }
     },
@@ -138,5 +143,5 @@ export default {
 @import url(../mixin.css);
 @import './index.scss';
 $theme-first: #fbed96;
-$theme-second: #abecd6;
+$theme-second: #6BBFA7;
 </style>

@@ -15,16 +15,16 @@
 						<van-empty v-if="errorText.length" :description="errorText"></van-empty>
 						<button v-if="errorText.length" @click="handleLoadCases()">重试</button>
 			</view>
-			<time-line 
+			<time-line
 			  v-else
-			  :steps="cases" 
-			  :active="cases.length-1" 
+			  :steps="cases"
+			  :active="cases.length-1"
 			  direction="vertical"
 			  @click-step="handleStepClick"
-			/> 
+			/>
 		</view>
 		<!-- 消息提示 -->
-			<van-overlay :show="isOverlayShow" @click="onClickHide" :lock-scroll='false' > 
+			<van-overlay :show="isOverlayShow" @click="onClickHide" :lock-scroll='false' >
 				<view class="notice-wrapper story-box" >
 					<view class="notice-pane">
 							<scroll-view class="content" :scroll-into-view="toView" >
@@ -46,16 +46,16 @@
 									<rich-text  :nodes="currentCase.desc"></rich-text>
 								</view>
 							</scroll-view>
-						
+
 						<view class="close-tip">-轻触任意空白区域关闭弹框-</view>
-						
+
 					</view>
 				</view>
 			</van-overlay>
 	</view>
 </template>
 
-<script>	
+<script>
 import mixinBasicPage from '@/pages/mixins/basicPage'
 import TimeLine from './timeline.vue';
 import { weekDay } from '@/utils/index.js';
@@ -97,13 +97,13 @@ import { getClassEvents } from '@/utils/dbconfig.js'
 				setTimeout(()=>{
 					this.isStoryLoading = false
 				},500)
-				
+
 			},
 			readNotice() {
 				uni.vibrateShort({})
 				this.onReloadOverlay()
 				this.isOverlayShow = true
-				
+
 			},
 
 			handleStepClick(item,index){
@@ -123,7 +123,6 @@ import { getClassEvents } from '@/utils/dbconfig.js'
 				this.isLoading=true
 				getClassEvents(null).then(res=>{
 					this.errorText = ''
-        console.log('res',res)
 					this.cases= res.map(row=>{
 						let wea = null,date = row.event_date_formatted.replace(/-/gi,'')
 						if(weatherData[date]){
@@ -136,7 +135,7 @@ import { getClassEvents } from '@/utils/dbconfig.js'
 							wea
 						}
 						return data
-					}).concat({text:'未来',desc:'当下亦或未来，有梦亦有青春.....'})	
+					}).concat({text:'人生不断朝前，过去也值得怀念！',desc:''})
 					if(res.length==0){
 						this.errorText = '未查询到数据，下次再来吧！'
 					}
@@ -155,7 +154,7 @@ import { getClassEvents } from '@/utils/dbconfig.js'
 <style scoped lang="scss">
 	@import './index.scss';
 	@import './story.scss';
-	
-	
-	
+
+
+
 </style>

@@ -13,7 +13,7 @@
             <view style="font-weight:bold;color:#0f0f0f">
 			  {{ item.text }}
               <view v-if="item.desc && item.desc.length" class="story-icon">
-                👂有故事
+                👂细说
               </view>
             </view>
 			<view class="index-tag">{{index}}</view>
@@ -295,7 +295,7 @@ export default {
 	position: absolute;
 	right: 24rpx;
 	bottom: 6rpx;
-	color: #dddddd;
+	color: #aeaeae;
 	font-size: 48px;
 	text-align: center;
 	padding: 6rpx 12rpx;

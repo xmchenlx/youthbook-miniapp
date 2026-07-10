@@ -31,10 +31,10 @@
 				<view class="cd-box">
 					<van-image @click="handlePlayVideo" class="cd-cover" width="100" height="100" round fit="cover"
 						:src="cdCoverUrl" />
-					<view>
+					<!-- <view>
 						<view class="title">2016毕业纪念光碟</view>
 						<view class="title">2023全新剪辑</view>
-					</view>
+					</view> -->
 					<!-- <channel-video :feedId="feedId" :finderUserName="finderUserName" @error="binderror"></channel-video> -->
 					<!-- <button class="play-btn" type="primary" @click="handlePlayVideo">播放2023光碟重置视频</button> -->
 				</view>
@@ -149,8 +149,9 @@
 	$headerHeight: 650rpx;
 
 	.video-detail-container {
-		width: 100vw;
+		width: 100%;
 		height: 100vh;
+		overflow-x: hidden;
 
 		.play-btn {
 			display: block;
@@ -171,7 +172,7 @@
 			.cover-image {
 				z-index: -1;
 				position: absolute;
-				width: 100vw;
+				width: 100%;
 				height: 100%;
 				top: 0;
 				left: 0;
@@ -201,7 +202,7 @@
 
 			&::after {
 				content: '';
-				width: 100%;
+			width: 100%;
 				height: 100%;
 				position: absolute;
 				top: 0;
@@ -214,7 +215,7 @@
 			display: block;
 			min-height: calc(100vh - 400rpx - $headerHeight);
 			margin: 0 30rpx;
-			padding: 10rpx 20rpx;
+			padding: 60rpx 20rpx;
 			font-weight: 100 !important;
 			font-size: 30rpx;
 			text-indent: 2em;
@@ -267,10 +268,11 @@
 			// }
 
 			.cd-box {
-				width: 100%;
+			width: 100%;
 				height: 100%;
-				padding: 30rpx 50rpx 0 50rpx;
+				//padding: 30rpx 50rpx 0 50rpx;
 				display: flex;
+                justify-content: center;
 
 				.cd-cover {
 					animation: xuan-zhuan 5s infinite linear;
@@ -311,7 +313,7 @@
 	
 	.wave-box {
 	  // position: absolute;
-	     width: 100vw;
+	     width: 100%;
 	     height: 150rpx;
 	     // padding: 5px;
 	     // border: 5px solid rgb(118, 218, 255);

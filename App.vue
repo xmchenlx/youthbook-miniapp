@@ -33,4 +33,10 @@
 	  font-family: 'logofont'; 
 	  src: url("/static/logo.ttf");
 	}
+	page {
+		width: 100%;
+		min-height: 100%;
+		overflow-x: hidden;
+	}
+
 </style>
